@@ -1,0 +1,438 @@
+/*
+====================================
+1. Global Styles and Utility Classes
+====================================
+*/
+* {
+    /* Reset margins and paddings for consistent layout */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    /* Define key colors for easy maintenance */
+    --primary-color: #008080; /* Teal/Cyan color used for accents */
+    --dark-text: #333;
+    --light-bg: #f4f4f4;
+    --light-text: #fff;
+    --link-color: #666;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+    line-height: 1.6;
+}
+
+.container {
+    /* Center content and limit width */
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a {
+    text-decoration: none;
+    color: var(--dark-text);
+}
+
+/* --- Utility Grid/Flex classes --- */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+
+/*
+====================================
+2. Top Bar and Main Header
+====================================
+*/
+
+/* --- Top Bar --- */
+.top-bar {
+    background-color: #f8f8f8;
+    color: var(--link-color);
+    font-size: 0.8em;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.top-bar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-info-links a {
+    color: var(--link-color);
+    margin-left: 15px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.top-info-links a:last-child {
+    background-color: var(--dark-text);
+    color: var(--light-text);
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-weight: normal;
+}
+
+/* --- Main Header --- */
+.main-header {
+    background-color: var(--light-text);
+    padding: 20px 0;
+}
+
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none; /* Removes bullet points */
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links a {
+    margin-right: 25px;
+    font-weight: bold;
+}
+
+.store-logo {
+    /* The main shop name in the center */
+    font-size: 2.2em;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+.social-icons a {
+    margin-left: 15px;
+    color: var(--link-color);
+    font-size: 1.1em;
+}
+
+.btn-shop {
+    background-color: var(--dark-text);
+    color: var(--light-text);
+    padding: 8px 15px;
+    border-radius: 3px;
+    font-size: 0.9em;
+    font-weight: normal;
+}
+
+/*
+====================================
+3. Hero Section (Banner)
+====================================
+*/
+.hero-section {
+    /* Height and centering for the banner */
+    height: 450px;
+    background-color: #55b2b9; /* Approximate background color */
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center; /* Vertically align content */
+}
+
+.hero-content {
+    /* Positioning the text and image container */
+    position: relative;
+    height: 100%;
+    width: 100%;
+}
+
+.hero-content h1 {
+    font-size: 3.5em;
+    color: var(--light-text);
+    margin-bottom: 5px;
+    position: absolute;
+    top: 30%;
+    left: 10%;
+    z-index: 10;
+}
+
+.hero-content p {
+    font-size: 1.5em;
+    color: var(--light-text);
+    opacity: 0.8;
+    position: absolute;
+    top: 45%;
+    left: 10%;
+    z-index: 10;
+}
+
+.hero-content img {
+    /* Positioning the model image */
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: 100%; /* Fill the container height */
+    width: auto;
+    object-fit: cover;
+    z-index: 5;
+}
+
+/*
+====================================
+4. Promotions Bar
+====================================
+*/
+.promotions {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    padding: 30px 0;
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%); /* Creates the slight bottom curve/point */
+    margin-bottom: -20px; /* Pulls the next section slightly up */
+}
+
+.promo {
+    text-align: center;
+    width: 30%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.promo i {
+    font-size: 2.5em;
+    color: var(--light-text);
+}
+
+.promo h2 {
+    font-size: 1.1em;
+    margin: 0;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.promo p {
+    font-size: 0.9em;
+    margin: 0;
+    opacity: 0.8;
+}
+
+/*
+====================================
+5. Collections/Featured Grid
+====================================
+*/
+.collections {
+    padding: 60px 0 20px;
+    display: grid;
+    grid-template-areas:
+        "bag center topright"
+        "dress center bottomright";
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.collection-item {
+    background-color: var(--light-text);
+    position: relative;
+    overflow: hidden;
+    min-height: 250px;
+    /* Styles for the specific areas */
+}
+
+/* Assign areas to match the image layout */
+.collection-item:nth-child(1) {
+    grid-area: bag;
+    min-height: 520px;
+}
+
+.collection-item:nth-child(2) {
+    grid-area: dress;
+}
+
+.collection-item:nth-child(3) {
+    grid-area: center;
+    min-height: 520px;
+}
+
+.collection-item:nth-child(4) {
+    grid-area: topright;
+}
+
+/* Specific styling for the 30% discount box */
+.collection-item:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+.collection-item:nth-child(2) h3 {
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 5px 10px;
+}
+
+.collection-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.collection-item h3 {
+    position: absolute;
+    bottom: 60px;
+    left: 20px;
+    color: var(--light-text);
+    z-index: 5;
+}
+
+.collection-item button {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background-color: var(--dark-text);
+    color: var(--light-text);
+    border: none;
+    padding: 10px 25px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 5;
+}
+
+/* SALE TAG specific styles (Top Right Box) */
+.collection-item:nth-child(4) h3 {
+    right: 20px;
+    left: auto;
+    background-color: red;
+    padding: 5px 10px;
+    top: 20px;
+    bottom: auto;
+}
+.collection-item:nth-child(4) button {
+    right: 20px;
+    left: auto;
+}
+
+/*
+====================================
+6. Offer Banner
+====================================
+*/
+.offer {
+    background-color: #e0e0e0;
+    text-align: center;
+    padding: 15px 0;
+    margin: 20px auto 40px;
+    max-width: 1200px;
+}
+
+.offer h2 {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin: 0;
+}
+
+/*
+====================================
+7. Products Listing
+====================================
+*/
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 0 0 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product {
+    background-color: var(--light-text);
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    border: 1px solid #eee;
+}
+
+.product img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.product p:nth-of-type(1) { /* Product Name */
+    font-weight: normal;
+    font-size: 0.9em;
+    color: var(--link-color);
+}
+
+.product p:nth-of-type(2) { /* Price */
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-top: 5px;
+    font-size: 1.1em;
+}
+
+/* 20% badge */
+.product::before {
+    content: "20%";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    padding: 5px;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+/*
+====================================
+8. Footer
+====================================
+*/
+footer {
+    background-color: var(--dark-text);
+    color: #ccc;
+    padding: 30px 0 10px;
+}
+
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+footer p {
+    font-size: 0.8em;
+}
+
+footer ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+footer li {
+    font-size: 0.8em;
+}
